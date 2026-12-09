@@ -1,0 +1,486 @@
+# =====================================================================================
+#  SITE.CONFIG.YML  -  the ONE file you edit to make this website yours.
+# =====================================================================================
+#  1. Change the text after each colon.   2. Swap the pictures in /photos (same file names, or
+#  update the paths below).   3. Save, push to GitHub, and the site rebuilds in about a minute.
+#
+#  Rules of thumb
+#   * Keep the indentation (the spaces at the start of each line) exactly as it is.
+#   * Wrap text in "quotes" if it contains a colon (:) or starts with a symbol.
+#   * Lines starting with # are notes to you. They never show on the site.
+#   * You can write {phone}, {email}, {company}, {short}, {city}, {region}, {state}, {street}
+#     and {hours} inside any text.
+#     They are replaced with the values from the "business" section, so you only type them once.
+#   * Text can contain a link like [words to click](page.html). A blank line starts a new paragraph
+#     (use "text: |-" instead of "text: >-" for a field that needs one).
+#   * To add a service, review, FAQ or town, copy one "- " item and edit the copy.
+#   * No prices are shown anywhere on this template. Add your own only if the client asks.
+# =====================================================================================
+
+# ---------- 1. SITE SETTINGS ----------------------------------------------------------
+site:
+  # The public web address of the finished site, with https:// and a final slash.
+  url: https://martialsystems.github.io/hvac-demo/
+  # true  = shows "demo / fictional company" notices (for sales demos).
+  # false = a real client site: removes every demo notice.
+  demo: true
+  # Where the quote form sends requests. Leave "" and the form only shows a confirmation.
+  # Works with any form service that accepts a normal form post and returns JSON
+  # (for example Formspree or Web3Forms): paste the endpoint address they give you.
+  form_endpoint: ""
+  # Extra hidden fields some form services need, like  access_key: "your-key". Usually empty.
+  form_extra_fields: {}
+  # Show "Site by Martial Web Studios" in the footer of a real (demo: false) site.
+  show_credit: true
+
+# ---------- 2. BUSINESS ---------------------------------------------------------------
+business:
+  name: Kestrel Heating & Cooling
+  tagline: "{city}, {region} · since 2005"     # small line under the name in the header
+  short_name: Kestrel                                     # short form used inside sentences
+  trade: heating and cooling company                  # used in demo notices and the privacy page
+  schema_type: HVACBusiness                           # for Google. Leave as is.
+  phone: (612) 555-0161                               # 10 digits; every call button uses it
+  email: service@kestrelhvac.example
+  license: Licensed, bonded and insured · Certified technicians # optional footer line, or ""
+  address:
+    street: 410 Ironwood Avenue
+    city: Birchwood Falls
+    state: MN
+    state_full: Minnesota                            # written out, used in titles
+    zip: "55000"
+  hours:                                              # one line per day or group of days
+    - days: Mon – Fri
+      time: 7:00 AM – 5:30 PM
+    - days: Sat
+      time: 8:00 AM – 12:00 PM
+    - days: Sun
+      time: Closed
+  hours_note: No heat in winter or no cooling in a heat wave? The emergency line is answered 24 hours a day.
+  social:                                             # delete a line you don't use, or leave url ""
+    - label: Facebook
+      url: ""
+    - label: Instagram
+      url: ""
+    - label: Google reviews
+      url: ""
+
+# ---------- 3. LOOK: colours and logo mark ---------------------------------------------
+theme:
+  primary: "#1b2733"        # dark colour: header marks, dark bands, footer accents. Must be dark.
+  accent: "#c2410c"         # buttons and highlights. Must be dark enough for white text.
+  accent_light: "#fdba74"   # accent used on dark backgrounds. Optional.
+  link: ""                  # text link colour. Leave "" to use a darker accent.
+  heading_font: sans         # headline font: sans | serif | rounded (system fonts, nothing to download)
+  radius: 0                 # corner rounding in pixels: 0 = square, up to 24 = very round
+
+logo:
+  icon: snowflake           # tree | gable | house | hammer | wrench | drop | bolt | leaf | snowflake | flame
+
+# ---------- 4. BUTTON AND MENU WORDS ---------------------------------------------------
+labels:
+  nav_services: Services
+  nav_process: How it works
+  nav_reviews: Reviews
+  nav_area: Service area
+  nav_faq: FAQ
+  services_heading: Heating, cooling and air quality # heading above the services
+  call_label: Call or text, 24 hours                  # tiny label above the phone number in the header
+  cta_short: Free estimate                            # header button, mobile bar, footer link
+  cta_long: Get a free estimate                       # hero button
+  cta_request: Request a free estimate                # button in the bottom banner
+  cta_dock: Estimate                                  # word on the floating contact bar
+  hours_heading: Office hours
+  address_label: "Shop and office:"
+  faq_help: "Don't see yours? Call"
+
+# ---------- 5. HOME PAGE ---------------------------------------------------------------
+home:
+  search:                                             # what Google shows
+    title: "{company} | Heating and Air Conditioning in {city}, {region}"
+    description: >-
+      Furnace repair, air conditioning, thermostats and seasonal tune-ups in {city},
+      {region} since 2005. 24-hour emergency heating service. Call {phone}.
+    share_text: "Furnace and air conditioning repair, installs and 24-hour emergency heating in {city}, {region}."
+
+  hero:                                               # the first screen
+    layout: split                                     # split = text beside the photo, overlay = text over a full-width photo
+    eyebrow: "Heating and cooling · {city}, {region}"
+    headline: Warm in January, cool in July, and never a surprise in between.
+    intro: >-
+      Furnace and air conditioning repair, replacement and seasonal tune-ups from our own certified
+      technicians. We explain what's wrong in plain words and fix it right the first time.
+    highlights:                                       # three short proof points
+      - Certified technicians, family-owned since 2005
+      - Emergency heating line answered 24 hours a day
+      - Written estimate before any work starts
+    photo: /photos/hero.jpg
+    photo_description: >-
+      Gray outdoor air conditioning unit on a concrete pad beside a gray-sided house,
+      surrounded by green shrubs, pink flowers and fresh mulch
+    photo_caption: A new outdoor unit, set level and screened by plantings, Pinecrest Hollow
+
+  at_a_glance:                                        # the strip under the hero (4 items)
+    - title: Free estimates
+      detail: In writing, before we start
+    - title: 24-hour emergencies
+      detail: No heat? Call any hour
+    - title: Clean installs
+      detail: Floors covered, old units hauled away
+    - title: Work guaranteed
+      detail: One-year warranty on labor
+  services:
+    intro: >-
+      Residential heating and cooling for houses, condos and small shops within about 35
+      miles of {city}. Repairs, replacements and seasonal service.
+    items:                                            # each service has a photo; the last card can link to the extra page (section 6)
+      - title: Furnace repair and installation
+        text: >-
+          No heat, odd noises or uneven rooms. We diagnose the cause, repair what can be repaired,
+          and when it's time to replace, we size the new furnace to the house, not to a guess.
+        photo: /photos/furnace.jpg
+        photo_description: Open gas furnace cabinet showing burners and wiring, with a flashlight and screwdriver on top
+        anchor: furnaces
+      - title: Air conditioning
+        text: >-
+          Repair, tune-ups and replacement for central air and heat pumps. We check
+          refrigerant, airflow and electrical parts, and tell you what's worn before it fails.
+        photo: /photos/cooling.jpg
+        photo_description: Gloved hands connecting service gauges and hoses to the side of an outdoor air conditioner
+        anchor: cooling
+      - title: Thermostats and controls
+        text: >-
+          New thermostats, zoning and schedules that match how you live. We set it up,
+          show you how it works, and leave the instructions in plain English.
+        photo: /photos/thermostat.jpg
+        photo_description: Gloved hand beside a white digital wall thermostat showing 70 degrees
+        anchor: thermostats
+      - title: Maintenance and filters
+        text: >-
+          Twice-a-year tune-ups and filter changes keep equipment running longer and your
+          air cleaner. Join the maintenance list and we'll remind you before each season.
+        photo: /photos/filter.jpg
+        photo_description: Hand pulling a dirty pleated air filter out of a wall return vent, with a clean filter on the floor
+        anchor: maintenance
+      - title: Emergency heating and cooling
+        text: |-
+          No heat on a cold night, or no cooling in a heat wave. A technician answers, day or night.
+
+          [What to check before we arrive](emergency.html)
+        photo: /photos/frost.jpg
+        photo_description: Outdoor air conditioning unit covered in frost and snow beside a house wall
+        anchor: emergency
+    last_card:
+      title: Not sure what you need?
+      text: >-
+        Tell us what's happening, like "the upstairs never gets warm" or "the unit
+        runs but blows warm air," and we'll tell you what it likely means. Estimates are free.
+      button: Describe the problem
+
+  band:                                               # the dark call-to-action band
+    label: Cold snap coming?
+    headline: A tune-up in October costs less than a no-heat call in January.
+    text: >-
+      Furnaces fail when they work hardest. A fall check finds worn parts and
+      clogged filters while it's still easy to book, and it's one less thing to worry about on the coldest night.
+    button: No-heat checklist
+    photo: /photos/snow.jpg
+    photo_description: >-
+      Two-story house at dusk with warm lit windows during a snowfall, snow on
+      the house and lawn and bare winter branches at the sides
+
+  why:
+    label: Why {short}
+    headline: Honest advice, including when you don't need a new system.
+    text: >-
+      We started in {city} in 2005 with one van. We still repair what can be repaired,
+      and we'll tell you plainly when replacement is the better value.
+    points:
+      - title: Certified technicians
+        text: >-
+          Every visit is by a certified technician on our payroll, never a subcontractor.
+          You get the same person for the quote and the work.
+      - title: Estimates in writing
+        text: >-
+          You see the scope and the total before we start. If we find something
+          extra, we stop and ask first.
+      - title: A person on the phone, day and night
+        text: >-
+          The emergency line rings a technician, not a message system. We tell you when we'll arrive
+          and call if that changes.
+      - title: We leave it clean
+        text: >-
+          Shoe covers on, floors protected, old equipment hauled away, and the thermostat set
+          the way you like it.
+  process:
+    headline: From first call to a comfortable house
+    steps:
+      - title: Tell us what's happening
+        text: >-
+          Call, text a photo of the unit or the model plate, or use the form. We ask a few
+          questions so the truck has the right parts.
+      - title: Get a written estimate
+        text: >-
+          Repairs are quoted on site. Replacements get a home visit and a written
+          estimate, with options.
+      - title: Pick a time
+        text: >-
+          We book a window that suits you. No-heat calls go to the front of the line.
+      - title: We do the work
+        text: >-
+          Your technician protects floors, makes the repair or install, and tests the system
+          through a full cycle.
+      - title: Walk-through
+        text: >-
+          We show you how it works, leave the paperwork, and you pay when you're comfortable again.
+  reviews:
+    headline: What homeowners say
+    note: >-
+      Sample reviews written for this demo. A live site would show real reviews
+      with a link to where they were posted.
+    items:
+      - quote: >-
+          Furnace quit at 2 AM when it was 8 below. A technician was at the door within the hour
+          and the house was warm again before sunrise.
+        name: Gwen H.
+        town: Birchwood Falls
+        job: no-heat call
+      - quote: >-
+          They could have sold me a new system. Instead they replaced a failed part, explained
+          what to watch, and wrote it all down. That's why I called them again.
+        name: Dale and Ruth S.
+        town: Pinecrest Hollow
+        job: air conditioner repair
+      - quote: >-
+          The new thermostat and tune-up evened out the cold bedroom upstairs. He walked me
+          through the schedule and left a one-page cheat sheet.
+        name: Tomas V.
+        town: Lindqvist Lake
+        job: tune-up and thermostat
+  service_area:
+    headline: "{city} and about 35 miles around"
+    text: >-
+      Winter driving matters, so we keep our trucks spread across the area. Outside these
+      towns? Call anyway and we'll tell you honestly whether we can get there.
+    towns:
+      - Birchwood Falls
+      - Pinecrest Hollow
+      - Lindqvist Lake
+      - Harmon Ridge
+      - North Cassel
+      - Oster Mills
+      - Vale Crossing
+      - Brightwood
+      - Kelling
+      - Rushmere
+  faq:
+    headline: Questions people ask us
+    items:
+      - question: What should I do if my heat goes out?
+        answer: >-
+          Check the thermostat, the breaker and the filter, then call us. The no-heat page
+          [lists what to check first](emergency.html). If anyone feels dizzy or a carbon monoxide alarm sounds, go outside and call 911 before anything else.
+      - question: Should I repair or replace my furnace or air conditioner?
+        answer: >-
+          It depends on age, condition and repair history. We'll explain the options and
+          the likely years left in the old unit, so you choose with the facts.
+      - question: How often should I have a tune-up?
+        answer: >-
+          Once a year for each system is the usual advice, heating in the fall and cooling in
+          the spring. Equipment that runs year round benefits from a check twice a year.
+      - question: How do you charge?
+        answer: >-
+          Repairs are quoted on site before work starts. Replacements are quoted as a whole
+          project in writing. You'll know the total before we begin.
+      - question: Are you licensed and insured?
+        answer: >-
+          Yes. We hold the required state licenses, carry liability insurance and workers' coverage,
+          and our technicians are certified. We can send proof on request.
+      - question: How long does a replacement take?
+        answer: >-
+          Most furnaces or air conditioners are replaced in one day. Whole-system projects with new
+          ductwork take longer, and we'll tell you the schedule up front.
+      - question: What if the repair doesn't hold?
+        answer: >-
+          Call us. Our labor carries a one-year warranty, and manufacturers warrant their parts.
+          We'll come back and make it right.
+  bottom_banner:
+    headline: Get comfortable again.
+    text: >-
+      Free estimate in writing. Most estimates are back to you the same day.
+
+# ---------- 6. EXTRA PAGE (the third page of the site) ---------------------------------
+# This page is linked from the menu and the dark band on the home page. Rewrite it
+# for any page that helps a customer get ready, like a checklist or a how-it-works page.
+feature:
+  slug: emergency                      # page address: yoursite/<this-name>.html
+  nav_label: No heat or cooling        # word in the top menu
+  menu_label: No-heat checklist
+  title: No heat or no cooling? Check these first
+  meta_description: >-
+    What to check when your heating or air conditioning stops, and when to leave and call for
+    help. {company}, {city}, {state}. Call {phone}.
+  intro: >-
+    A few quick checks sometimes fix the problem, and they always help us repair it faster.
+    If anything on the safety list applies, skip the checks and call us now.
+  call_button: Call now
+  book_button: Request a callback
+  checklist:
+    headline: Check these before you call
+    items:
+      - title: Check the thermostat
+        text: Make sure it's on, set to heat or cool, and set a few degrees past the room temperature. Replace the batteries if the screen is blank.
+      - title: Check the breaker and the switch
+        text: Look for a tripped breaker, and the light switch-style shutoff near the furnace. Reset a breaker only once. If it trips again, leave it off.
+      - title: Replace a dirty filter
+        text: A clogged filter can shut a system down. Slide the old one out and check it against the light.
+      - title: Look at the outdoor unit
+        text: Clear snow, leaves and debris from around it. If it's covered in ice, turn the system off and call. Do not chip at the ice.
+      - title: Note what you see and hear
+        text: Error codes, clicking, banging or a burning smell help us bring the right parts.
+    photo: /photos/frost.jpg
+    photo_description: >-
+      Outdoor air conditioning unit covered in frost and snow beside a house wall
+    caption: Heavy frost on an outdoor unit means turn it off and call. Don't chip at the ice.
+  signs:
+    headline: Leave and call right away if
+    intro: "These are safety emergencies. Skip the checklist:"
+    items:
+      - A carbon monoxide alarm sounds
+      - Anyone has a headache, dizziness or nausea that clears when they go outside
+      - You smell gas or rotten eggs
+      - You see smoke or smell burning from the furnace
+      - Water is pooling around the furnace or water heater
+    outro: >-
+      Go outside first, then call 911 or the gas utility from a safe place. After the all-clear, call us
+      to inspect the system. Don't relight or restart it yourself.
+    photo: /photos/furnace.jpg
+    photo_description: Open gas furnace cabinet showing burners and wiring, with a flashlight and screwdriver on top
+    caption: A furnace inspection checks burners, vents and safety controls.
+  steps:
+    headline: What happens when you call
+    intro: Here's how a no-heat or no-cooling visit goes.
+    items:
+      - title: A person answers
+        text: You describe what's happening, and we may talk you through a safe reset while the truck is on the way.
+      - title: We give you an arrival time
+        text: You get a window and the technician's name by text, and a call if that window changes.
+      - title: We find the cause
+        text: The technician tests the system and shows you the failed part or fault.
+      - title: You decide before we continue
+        text: We explain the repair or replacement options in writing before any work.
+      - title: We test and tidy up
+        text: We run the system through a full cycle, then clean up and haul away what we replaced.
+    note:
+      title: Be careful who you call in a cold snap
+      text: >-
+        After a cold snap or heat wave, unfamiliar crews sometimes go door to door
+        or advertise unrealistic deals. Be wary of anyone who wants cash up front or won't
+        show a license number. A local company with a street address won't need to.
+
+# ---------- 7. REQUEST FORM PAGE ---------------------------------------------------------
+estimate:
+  title: Free heating and cooling estimate
+  meta_description: >-
+    Request a free written estimate from {company} in {city}, {state}. Furnace, air conditioning,
+    thermostats and tune-ups. No heat? Call {phone} any hour.
+  heading: Request a free estimate
+  intro: >-
+    Tell us what's going on. A technician will reply within one business day, usually
+    with a few questions and a time for a visit. For no-heat emergencies, call instead.
+  needs_legend: What do you need?
+  needs:                               # tap-to-choose options (value is what gets sent)
+    - Furnace repair
+    - Furnace replacement
+    - Air conditioning repair
+    - Air conditioner replacement
+    - Thermostat or controls
+    - Tune-up or maintenance
+  selects:                             # up to two extra drop-down questions
+    - name: home
+      label: Type of property
+      options: [House, Condo or apartment, Rental property, Small shop or office]
+    - name: system
+      label: Current system
+      options: [Not sure, Gas furnace, Electric heat or heat pump, Boiler or radiators]
+  radios:                              # extra choose-one questions
+    - name: urgent
+      legend: Is your home without heat or cooling right now?
+      options: ["Yes", "No", Not sure]
+      default: "No"
+    - name: time
+      legend: Best time to reach you
+      options:
+        - Morning
+        - Afternoon
+        - {value: Evening, label: After 5 PM}
+        - {value: Any, label: Any time}
+      default: Any
+  note_label: What's going on?
+  note_hint: For example "the furnace runs but the upstairs stays cold, and the air conditioner is 12 years old".
+  submit_label: Send request
+  done_title: Request received
+  done_text: Thanks. We have your request and will be in touch within one business day.
+  urgent:                              # the dark box beside the form
+    title: No heat right now?
+    text: Call us and a technician will answer, day or night. If a carbon monoxide alarm sounds or anyone feels dizzy, go outside and call 911 first.
+  next_steps:
+    - We reply within one business day.
+    - We estimate on site, or by phone for simple repairs.
+    - You get a written estimate and pick a time.
+
+# ---------- 8. CHAT HELPER ---------------------------------------------------------------
+# The little chat button answers common questions from the text below (in demo mode, no AI,
+# nothing is sent anywhere). "k" = words a visitor might type, "a" = the answer,
+# "n" = optional follow-up question ("c: true" also offers to leave contact details).
+chat:
+  greeting: Hi! Ask about furnaces, air conditioning, thermostats, tune-ups, emergencies or our hours.
+  fallback: I'm not sure about that one. Leave your details below and the office will get back to you, or call {phone}.
+  leadAsk: Happy to set that up. Leave your name and a phone number or email below and the office will be in touch.
+  leadThanks: Thanks{name}! On the live site, your details would go to the office by email and a technician would get back to you to set up your estimate.
+  noItem: I don't see "{thing}" listed on this site, so I can't answer that. Leave your details below and the office will get back to you.
+  noItemGeneric: I don't see that on this site, but the office can answer it. Leave your details below and they'll get back to you.
+  contactIntro: The office will get back to you.
+  noteHint: What's going on? For example, a cold upstairs and an old air conditioner. (300 characters max)
+  no_price: The site doesn't list a price for that. Estimates are free and in writing. Leave your details below and the office will get back to you.
+  items:                               # answers about specific services
+    - k: [furnace, heat, heating, boiler, no heat, cold, burner, pilot, ignitor]
+      a: We repair and replace furnaces, and size any new one to your home. See [furnaces](./#furnaces). If you have no heat right now, see the [no-heat checklist](emergency.html).
+    - k: [air conditioner, air conditioning, ac, a/c, cooling, central air, heat pump, refrigerant, warm air]
+      a: We repair, tune up and replace central air conditioners and heat pumps. See [air conditioning](./#cooling).
+    - k: [thermostat, zoning, schedule, control, controls, smart]
+      a: We install thermostats and zoning, set up schedules, and show you how they work. See [thermostats](./#thermostats).
+    - k: [tune, tune-up, maintenance, filter, filters, service plan, clean]
+      a: Seasonal tune-ups and filter changes keep systems running longer. See [maintenance and filters](./#maintenance).
+    - k: [estimate, quote]
+      free: true
+      a: Estimates are free and in writing, usually within one business day. You can request one on [the estimate page](estimate.html).
+      contact: true
+  answers:                             # general answers; "priority: true" is checked first
+    - priority: true
+      k: [carbon monoxide, co alarm, co detector, dizzy, headache, nausea, gas smell, smell gas, rotten egg, smoke, burning smell]
+      a: Go outside now, then call 911 or the gas utility from a safe place. Don't restart the system. After the all-clear, call {phone} and we'll inspect it.
+    - priority: true
+      k: [emergency, no heat, heat out, heat is out, furnace out, no cooling, urgent, freezing]
+      a: Call {phone}. The emergency line is answered 24 hours a day. A few quick checks may help while you wait. See [the no-heat checklist](emergency.html).
+    - k: [hour, open, close, saturday, sunday, weekend, when]
+      a: "The office is open {hours}. The emergency line is answered around the clock."
+      n: {q: "Want to request a free estimate?", c: true}
+    - k: [price, cost, how much, expensive, rates, hourly]
+      a: The site doesn't list prices. Estimates are free and in writing; replacements are quoted as a whole project. See [the FAQ](./#faq).
+      n: {q: "Want a free written estimate?", c: true}
+    - k: [license, licensed, insured, insurance, warranty, guarantee, certified]
+      a: We're licensed and insured, our technicians are certified, and our labor carries a one-year warranty.
+      n: {q: "Want a free estimate?", c: true}
+    - k: [area, where, serve, town, miles, address, location]
+      a: We serve {city} and about 35 miles around. The shop and office are at {street}. See [service area](./#area).
+      n: {q: "Want a free estimate for your home?", c: true}
+    - k: [financ, payment, pay]
+      a: The site doesn't cover payment or financing. You pay when the work is done and you're comfortable. Call {phone} for more.
+    - k: [same day, how long, schedule, book, appointment, replace, replacement]
+      a: Many repairs are same-day or next-day, and no-heat calls go first. Most replacements are done in one day.
+      n: {q: "Want to request an appointment?", c: true}
+    - k: [phone, call, contact, email, text]
+      a: Call or text {phone}, or email {email}.
+    - k: [hi, hello, hey]
+      a: Hi! Is something not heating, cooling or working right?
