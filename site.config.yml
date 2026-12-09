@@ -40,8 +40,8 @@ business:
   short_name: Kestrel                                     # short form used inside sentences
   trade: heating and cooling company                  # used in demo notices and the privacy page
   schema_type: HVACBusiness                           # for Google. Leave as is.
-  phone: (612) 555-0161                               # 10 digits; every call button uses it
-  email: service@kestrelhvac.example
+  phone: (219) 207-2847                               # 10 digits; every call button uses it
+  email: Sam@martialsys.net
   license: Licensed, bonded and insured · Certified technicians # optional footer line, or ""
   address:
     street: 410 Ironwood Avenue
